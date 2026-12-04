@@ -1,14 +1,76 @@
-
 #printSchedule{display:none}
-@media print{
-@page{size:A4 portrait;margin:12mm 13mm}
-html,body{margin:0!important;padding:0!important;background:white!important;color:#172b43!important}
-body>*{display:none!important}body>#printSchedule{display:block!important;font:10.5pt/1.45 system-ui,'Noto Sans Thai',sans-serif;color:#172b43;print-color-adjust:exact;-webkit-print-color-adjust:exact}
-#printSchedule *{box-sizing:border-box}#printSchedule h1{font-size:25pt;line-height:1.25;margin:4mm 0 1mm;color:#172b43}#printSchedule h2{font-size:15pt;margin:0 0 3mm;color:#172b43}#printSchedule p{margin:0}
-#printSchedule .p-head{border-top:5px solid #254e79;padding-top:4mm;margin-bottom:5mm}#printSchedule .p-kicker{font-size:9pt;font-weight:700;letter-spacing:1.5px;color:#254e79}#printSchedule .p-sub{color:#53677b;font-size:10pt}#printSchedule .p-stats{display:table;width:100%;table-layout:fixed;border:1px solid #d0dae5;margin:4mm 0 5mm;border-radius:5px}#printSchedule .p-stat{display:table-cell;padding:3mm 4mm;border-right:1px solid #d0dae5}#printSchedule .p-stat:last-child{border:0}#printSchedule .p-stat strong{display:block;font-size:20pt;color:#254e79;line-height:1.2}#printSchedule .p-stat span{font-size:9pt;color:#53677b}
-#printSchedule table{border-collapse:collapse;width:100%;table-layout:fixed}#printSchedule .p-cal th{background:#254e79;color:white;font-size:9pt;padding:2mm;text-align:center;border:1px solid #254e79}#printSchedule .p-cal td{border:1px solid #d0dae5;height:23mm;vertical-align:top;padding:2mm;font-size:9pt}#printSchedule .p-cal tr{break-inside:avoid;page-break-inside:avoid}#printSchedule .p-cal .p-empty{background:#f2f5f8}#printSchedule .p-cal .p-weekend{background:#f7f9fc}#printSchedule .p-num{font-weight:750;font-size:12pt;margin-bottom:1mm}#printSchedule .p-count{display:block;font-size:8.5pt;line-height:1.5;margin:.6mm 0;padding-left:1.5mm;border-left:3px solid currentColor}#printSchedule .lesson{color:#285e99}#printSchedule .exam{color:#a33a39}#printSchedule .review{color:#217451}#printSchedule .p-legend{display:flex;gap:5mm;margin:3mm 0;color:#53677b;font-size:9pt}#printSchedule .p-note{font-size:9pt;color:#53677b;margin-top:3mm;border-top:1px solid #d0dae5;padding-top:2mm}
-#printSchedule .p-detail.monthly{break-before:page;page-break-before:always}#printSchedule .p-day{margin:0 0 4mm}#printSchedule .p-dayhead{background:#e9eff6;border-left:4px solid #254e79;padding:2mm 3mm;margin:0;font-size:11pt;color:#172b43;break-after:avoid;page-break-after:avoid}#printSchedule .p-table th{background:#f3f6fa;color:#53677b;text-align:left;font-size:9pt;padding:2mm 3mm;border-bottom:1px solid #d0dae5}#printSchedule .p-table td{padding:2mm 3mm;vertical-align:top;border-bottom:1px solid #d0dae5;overflow-wrap:anywhere}#printSchedule .p-table tbody tr:nth-child(even){background:#f8fafc}#printSchedule .p-table tr{break-inside:avoid;page-break-inside:avoid}#printSchedule .p-table thead{display:table-header-group}#printSchedule .p-time{font-variant-numeric:tabular-nums;font-size:10pt;white-space:normal}#printSchedule .p-type{font-weight:700;font-size:9.5pt}#printSchedule .p-topic{font-size:9pt;color:#53677b;margin-top:1mm}#printSchedule .p-status{font-size:9pt;color:#53677b}#printSchedule .p-none{padding:5mm;border:1px solid #d0dae5;color:#53677b}#printSchedule .p-end{border-top:1px solid #d0dae5;padding-top:2mm;margin-top:4mm;font-size:8.5pt;color:#53677b}
-#printSchedule .p-head{border-top:2px solid #355b46;padding-top:3mm;margin-bottom:4mm}#printSchedule .p-kicker{letter-spacing:0;color:#52695b;font-weight:500}#printSchedule h1{font-size:23pt;font-weight:650;color:#24332e}#printSchedule h2{color:#24332e}#printSchedule .p-stats{border:1px solid #d4ddd4;border-radius:0;margin:3mm 0 5mm}#printSchedule .p-stat{padding:2.5mm 4mm}#printSchedule .p-stat strong{font-size:18pt;color:#355b46}#printSchedule .p-cal th{background:#e7eee6;color:#24332e;border:1px solid #cbd6cb}#printSchedule .p-cal td{border-color:#cbd6cb;height:22mm}#printSchedule .p-cal .p-weekend{background:#f5f5ef}#printSchedule .p-dayhead{background:#e7eee6;border-left:0;border-bottom:1px solid #b9c9bc;color:#24332e;font-weight:650}#printSchedule .p-table th{background:white;color:#52695b;border-bottom:1px solid #b9c9bc}#printSchedule .p-table td{border-bottom:1px solid #dce3dc;padding:2.4mm 3mm}#printSchedule .p-table tbody tr:nth-child(even){background:#f7f8f5}#printSchedule .p-day{break-inside:avoid;page-break-inside:avoid;margin-bottom:5mm}#printSchedule .p-table td strong{font-weight:550}#printSchedule .review{color:#35634e}#printSchedule .exam{color:#943e32}#printSchedule .lesson{color:#345573}
+@media print {
+ @page{size:A4 portrait;margin:13mm 14mm}
+ html,body{color-scheme:light!important;background:#fff!important;color:#202633!important;margin:0!important;padding:0!important;min-height:0!important}
+ body>*{display:none!important}
+ body>#printSchedule{display:block!important;color-scheme:light!important;--ink:#202633;--muted:#586273;--line:#dbe0e8;--white:#fff;--bg:#fff;--panel:#f5f7fa;--accent:#414b70;--lesson-bg:#eaf1fc;--lesson-ink:#244a82;--exam-bg:#fceee9;--exam-ink:#913c2d;--review-bg:#eaf4ee;--review-ink:#286044;background:#fff!important;color:#202633!important;font:10pt/1.45 system-ui,-apple-system,'Noto Sans Thai',sans-serif;print-color-adjust:exact;-webkit-print-color-adjust:exact;letter-spacing:0}
+ #printSchedule *{box-sizing:border-box;color-scheme:light!important;box-shadow:none!important;text-shadow:none!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ #printSchedule h1{font-size:26pt;line-height:1.3;margin:2mm 0;color:#202633;font-weight:700}
+ #printSchedule h2{font-size:15pt;margin:0 0 3mm;color:#202633}
+ #printSchedule p{margin:0}
+ #printSchedule .p-head{border-bottom:1.5pt solid #414b70;padding:0 0 4mm;margin-bottom:4mm;break-after:avoid;page-break-after:avoid}
+ #printSchedule .p-kicker{font-size:9pt;font-weight:650;letter-spacing:.4pt;color:#414b70}
+ #printSchedule .p-sub{color:#586273;font-size:10pt}
+ #printSchedule .p-stats{display:table;table-layout:fixed;width:100%;border:1px solid #dbe0e8;margin:0 0 5mm;background:#fff;break-inside:avoid}
+ #printSchedule .p-stat{display:table-cell;padding:3mm 4mm;border-right:1px solid #dbe0e8;vertical-align:middle}
+ #printSchedule .p-stat:last-child{border-right:0}
+ #printSchedule .p-stat strong{display:block;font-size:22pt;line-height:1.25;background:transparent!important}
+ #printSchedule .p-stat span{font-size:9pt;color:#586273}
+ #printSchedule table{border-collapse:collapse;width:100%;table-layout:fixed}
+ #printSchedule .p-cal th{background:#e9edf5!important;color:#303b57!important;font-size:10pt;padding:2mm;text-align:center;border:1px solid #cbd3e0}
+ #printSchedule .p-cal td{background:#fff!important;border:1px solid #dbe0e8;height:23mm;vertical-align:top;padding:1.7mm;font-size:9pt}
+ #printSchedule .p-cal .p-empty{background:#eef0f4!important}
+ #printSchedule .p-cal .p-weekend{background:#f7f8fa!important}
+ #printSchedule .p-num{font-weight:700;font-size:12pt;margin-bottom:1mm;color:#202633}
+ #printSchedule .p-count{display:block;font-size:8.5pt;line-height:1.5;margin:.7mm 0;padding:.5mm 1.2mm;border-left:2pt solid currentColor;border-radius:1mm;white-space:normal}
+ #printSchedule .lesson{background:#eaf1fc!important;color:#244a82!important}
+ #printSchedule .exam{background:#fceee9!important;color:#913c2d!important}
+ #printSchedule .review{background:#eaf4ee!important;color:#286044!important}
+ #printSchedule .p-stat strong.lesson,#printSchedule .p-stat strong.exam,#printSchedule .p-stat strong.review{background:transparent!important}
+ #printSchedule .p-legend{display:flex;gap:4mm;margin:2mm 0;break-inside:avoid}
+ #printSchedule .p-note{font-size:9pt;color:#586273;border-top:1px solid #dbe0e8;padding-top:2mm}
+ #printSchedule .p-detail.monthly{break-before:page;page-break-before:always}
+ #printSchedule .p-day{margin:0 0 4mm;break-inside:avoid;page-break-inside:avoid}
+ #printSchedule .p-dayhead{background:#e9edf5!important;color:#303b57!important;border-left:3pt solid #414b70;padding:2.5mm 3mm;margin:0;font-size:11pt;break-after:avoid;page-break-after:avoid}
+ #printSchedule .p-table th{background:#f0f2f6!important;color:#414b60!important;text-align:left;font-size:9pt;padding:2mm 2.5mm;border-bottom:1px solid #cbd3e0}
+ #printSchedule .p-table td{background:#fff;color:#202633;padding:2.4mm 2.5mm;vertical-align:middle;border-bottom:1px solid #dbe0e8;overflow-wrap:anywhere}
+ #printSchedule .p-table tbody tr:nth-child(even) td{background:#f7f8fa}
+ #printSchedule .p-table td.p-type{font-size:9pt;font-weight:650;text-align:center}
+ #printSchedule .p-time{font-variant-numeric:tabular-nums;font-size:9.5pt;white-space:normal}
+ #printSchedule .p-topic,#printSchedule .p-status{font-size:9pt;color:#586273!important}
+ #printSchedule .p-topic{margin-top:1mm}
+ #printSchedule .p-table td strong{font-weight:600;color:#202633!important}
+ #printSchedule tr{break-inside:avoid;page-break-inside:avoid}
+ #printSchedule thead{display:table-header-group}
+ #printSchedule .p-none{padding:5mm;border:1px solid #dbe0e8;color:#586273}
+ #printSchedule .p-end{border-top:1px solid #dbe0e8;padding-top:2mm;margin-top:4mm;font-size:8.5pt;color:#586273;break-inside:avoid}
+}
 
-#printSchedule .p-head{border-top:0;border-bottom:1.5pt solid #334e98;padding:0 0 5mm;margin-bottom:5mm}#printSchedule .p-kicker{color:#334e98;font-size:10pt;font-weight:700;letter-spacing:.5pt}#printSchedule h1{font-size:28pt;color:#202a43;margin:3mm 0}#printSchedule .p-sub{color:#66738a}#printSchedule .p-stats{border:1px solid #d9e1ef;background:#f6f8fc;margin:4mm 0 6mm}#printSchedule .p-stat{padding:4mm}#printSchedule .p-stat strong{font-size:24pt;color:#334e98}#printSchedule .p-cal th{background:#334e98;color:white;border:1px solid #334e98;font-size:10pt}#printSchedule .p-cal td{border-color:#dce2ed;height:24mm}#printSchedule .p-cal .p-weekend{background:#f5f7fb}#printSchedule .p-cal .p-empty{background:#eef1f6}#printSchedule .p-num{font-size:13pt;color:#202a43}#printSchedule .p-count{font-size:9pt;padding-left:2mm}#printSchedule .p-dayhead{background:#edf2fc;border:0;border-left:3pt solid #334e98;padding:2.5mm 3mm;color:#202a43}#printSchedule .p-table th{background:#f7f9fc;color:#52617a;border-bottom:1px solid #dce2ed}#printSchedule .p-table td{padding:2.6mm 3mm;border-color:#e5e9f2}#printSchedule .p-table tbody tr:nth-child(even){background:#f7f9fc}#printSchedule .lesson{color:#385ab1}#printSchedule .exam{color:#a95723}#printSchedule .review{color:#27745c}#printSchedule .p-day{break-inside:avoid;margin-bottom:5mm}#printSchedule .p-end{color:#69758c;border-color:#dce2ed}
-}@media print{#printSchedule .p-head{border-top:3px solid #5145a6}#printSchedule .p-kicker{color:#5145a6;letter-spacing:.8px}#printSchedule .p-cal th{background:#5145a6;border-color:#5145a6}#printSchedule .p-stat strong{color:#5145a6}#printSchedule .p-table td{overflow-wrap:anywhere}#printSchedule .p-dayhead{break-after:avoid;page-break-after:avoid}#printSchedule .p-table thead{display:table-header-group}#printSchedule .p-table tr{break-inside:avoid;page-break-inside:avoid}}
+/* Paper planner: restrained monochrome typography, fine rules, no dashboard cards. */
+@media print {
+ #printSchedule{font-size:10pt;color:#202020!important}
+ #printSchedule .p-kicker{display:none}
+ #printSchedule .p-head{border-bottom:1pt solid #333;padding-bottom:3mm;margin-bottom:4mm}
+ #printSchedule h1{font-size:22pt;font-weight:650;letter-spacing:0;margin:0 0 2mm}
+ #printSchedule h2{font-size:13pt;font-weight:650}
+ #printSchedule .p-sub{color:#444;font-size:9pt}
+ #printSchedule .p-stats{border:0;border-bottom:.5pt solid #aaa;margin-bottom:5mm}
+ #printSchedule .p-stat{padding:1mm 3mm 2mm;border:0}
+ #printSchedule .p-stat:first-child{padding-left:0}
+ #printSchedule .p-stat strong{display:inline;font-size:12pt;color:#222!important;margin-right:2mm}
+ #printSchedule .p-stat span{color:#444;font-size:9pt}
+ #printSchedule .p-cal th{background:#f1f1ed!important;color:#222!important;border:.5pt solid #999}
+ #printSchedule .p-cal td{border:.5pt solid #aaa;height:22mm}
+ #printSchedule .p-cal .p-empty{background:#f4f4f1!important}
+ #printSchedule .p-cal .p-weekend{background:#fafaf7!important}
+ #printSchedule .p-count{border-left:0;border-radius:0;padding:0;margin:1mm 0;font-size:9pt}
+ #printSchedule .lesson,#printSchedule .exam,#printSchedule .review{background:transparent!important}
+ #printSchedule .lesson{color:#344f70!important}#printSchedule .exam{color:#8b392a!important}#printSchedule .review{color:#365a42!important}
+ #printSchedule .p-legend{gap:6mm}#printSchedule .p-note{border:0;color:#444;padding:0}
+ #printSchedule .p-dayhead{background:transparent!important;color:#222!important;border:0;border-bottom:1pt solid #555;padding:2mm 0;font-size:11pt}
+ #printSchedule .p-table th{background:#f1f1ed!important;color:#222!important;border-bottom:.5pt solid #999;padding:2mm 2mm}
+ #printSchedule .p-table td{padding:2mm;border-bottom:.5pt solid #bbb;color:#222}
+ #printSchedule .p-table tbody tr:nth-child(even) td{background:#fff}
+ #printSchedule .p-table td.p-type{text-align:left;background:transparent!important}
+ #printSchedule .p-end{color:#444;border-top:.5pt solid #aaa}
+}
